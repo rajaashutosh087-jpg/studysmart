@@ -4,100 +4,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StudySmart</title>
+<title>StudySmart | Student Dashboard</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f1f5ff;color:#26334d}
-header{background:#243e80;color:white;text-align:center;padding:30px}
-nav{background:#172b60;padding:15px;text-align:center}
-nav a{color:white;margin:12px;text-decoration:none}
-main{max-width:950px;margin:25px auto;padding:15px}
-.card{background:white;padding:22px;margin:18px 0;border-radius:12px;box-shadow:0 2px 10px #ddd}
-button{background:#3156a4;color:white;padding:11px 17px;border:0;border-radius:6px;cursor:pointer}
-input,textarea{width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
-footer{text-align:center;background:#172b60;color:white;padding:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f7fc;color:#202b45}
+.app{display:flex;min-height:100vh}
+.sidebar{width:240px;background:#172554;color:white;padding:28px 18px}
+.logo{font-size:25px;font-weight:bold;margin-bottom:35px}
+.logo span{color:#60a5fa}
+.sidebar a{display:block;color:#cbd5e1;text-decoration:none;padding:14px;margin:7px 0;border-radius:9px}
+.sidebar a:hover{background:#294276;color:white}
+.main{flex:1;padding:30px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}
+.top h1{font-size:26px}
+.profile{background:white;padding:12px 18px;border-radius:12px}
+.welcome{background:linear-gradient(120deg,#3157b7,#6c8ee8);color:white;padding:30px;border-radius:17px;margin-bottom:25px}
+.welcome h2{font-size:27px;margin-bottom:10px}
+.welcome p{color:#e1eaff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:25px}
+.stat,.panel{background:white;padding:22px;border-radius:14px;box-shadow:0 3px 15px #1e293b0b}
+.stat p{color:#718096;margin-bottom:12px}
+.stat h2{font-size:28px;color:#3157b7}
+.content{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{margin-bottom:20px}
+.panel h2{font-size:19px;margin-bottom:16px}
+input,textarea{width:100%;padding:12px;border:1px solid #dce2ee;border-radius:8px;margin:8px 0;font:inherit}
+textarea{min-height:90px;resize:vertical}
+button{background:#3157b7;color:white;border:0;padding:11px 17px;border-radius:8px;cursor:pointer;margin:5px 3px 5px 0}
+button:hover{background:#1d3c91}
+.item{padding:12px;background:#f3f6fd;margin-top:10px;border-radius:8px;overflow-wrap:anywhere}
+.item button{float:right;padding:6px 10px}
+.question{font-weight:bold;margin:12px 0}
+.option{display:block;width:100%;text-align:left;background:#eef2ff;color:#263b72}
+.option:hover{background:#dce6ff}
+footer{text-align:center;color:#8791a4;padding:25px}
+@media(max-width:750px){
+.app{display:block}
+.sidebar{width:100%;padding:16px}
+.logo{margin-bottom:10px}
+.sidebar nav{display:flex;overflow-x:auto}
+.sidebar a{white-space:nowrap;padding:10px}
+.main{padding:17px}
+.stats{grid-template-columns:1fr}
+.content{grid-template-columns:1fr}
+.top h1{font-size:20px}
+.welcome h2{font-size:23px}
+}
 </style>
 </head>
 <body>
-<header>
-<h1>📚 StudySmart</h1>
-<p>Learn Smart, Achieve More!</p>
-</header>
+<div class="app">
+<aside class="sidebar">
+<div class="logo">📚 Study<span>Smart</span></div>
 <nav>
-<a href="#home">Home</a>
-<a href="#notes">Notes</a>
-<a href="#quiz">Quiz</a>
-<a href="#planner">Planner</a>
+<a href="#home">🏠 Dashboard</a>
+<a href="#notes">📖 My Notes</a>
+<a href="#quiz">🧠 Quiz</a>
+<a href="#planner">📅 Study Planner</a>
 </nav>
-<main>
-<section id="home" class="card">
-<h2>Welcome to StudySmart!</h2>
-<p>Your personal student learning platform.</p>
-<div class="grid">
-<div><h3>📖 Notes</h3><p>Save your study notes.</p></div>
-<div><h3>🧠 Quiz</h3><p>Test your knowledge.</p></div>
-<div><h3>📅 Planner</h3><p>Manage your study tasks.</p></div>
+</aside>
+<main class="main">
+<div class="top">
+<h1>Student Dashboard</h1>
+<div class="profile">👤 Student</div>
 </div>
+<section class="welcome" id="home">
+<h2>Welcome to StudySmart! 👋</h2>
+<p>Learn smarter, stay organized and achieve your academic goals.</p>
+<p style="margin-top:20px">Your learning journey starts here.</p>
 </section>
-<section id="notes" class="card">
-<h2>Study Notes</h2>
+<section class="stats">
+<div class="stat"><p>📖 Total Notes</p><h2 id="noteCount">0</h2></div>
+<div class="stat"><p>📅 Study Tasks</p><h2 id="taskCount">0</h2></div>
+<div class="stat"><p>🧠 Quiz Attempts</p><h2 id="quizCount">0</h2></div>
+</section>
+<div class="content">
+<section class="panel" id="notes">
+<h2>📖 My Study Notes</h2>
 <input id="subject" placeholder="Subject name">
-<textarea id="note" placeholder="Write your notes"></textarea>
-<button onclick="saveNote()">Save Note</button>
+<textarea id="note" placeholder="Write your study notes..."></textarea>
+<button onclick="saveNote()">+ Save Note</button>
 <div id="notesList"></div>
 </section>
-<section id="quiz" class="card">
-<h2>Quick Quiz</h2>
-<p>What does HTML stand for?</p>
-<button onclick="check(true)">Hyper Text Markup Language</button>
-<button onclick="check(false)">High Text Machine Language</button>
-<p id="answer"></p>
+<section class="panel" id="planner">
+<h2>📅 Study Planner</h2>
+<input id="task" placeholder="What will you study today?">
+<button onclick="addTask()">+ Add Task</button>
+<div id="taskList"></div>
 </section>
-<section id="planner" class="card">
-<h2>Study Planner</h2>
-<input id="task" placeholder="Enter your study task">
-<button onclick="addTask()">Add Task</button>
-<ul id="taskList"></ul>
+</div>
+<section class="panel" id="quiz">
+<h2>🧠 Knowledge Check</h2>
+<p id="question" class="question"></p>
+<div id="options"></div>
+<p id="result" style="margin-top:12px"></p>
+<button onclick="nextQuestion()">Next Question →</button>
 </section>
-</main>
 <footer>© 2026 StudySmart | Learn Smart, Achieve More!</footer>
+</main>
+</div>
 <script>
-let notes=JSON.parse(localStorage.getItem("notes")||"[]");
-function render(){
-document.getElementById("notesList").innerHTML="";
+let notes=JSON.parse(localStorage.getItem("ss_notes")||"[]");
+let tasks=JSON.parse(localStorage.getItem("ss_tasks")||"[]");
+let attempts=Number(localStorage.getItem("ss_attempts")||0);
+const questions=[
+{q:"What does HTML stand for?",o:["Hyper Text Markup Language","High Text Machine Language","Home Tool Markup Language"],a:0},
+{q:"Which language is used to style a website?",o:["Python","CSS","SQL"],a:1},
+{q:"Which language adds interactivity to websites?",o:["JavaScript","HTML","Excel"],a:0},
+{q:"What is SQL used for?",o:["Editing photos","Managing databases","Making presentations"],a:1},
+{q:"What does CPU stand for?",o:["Central Processing Unit","Computer Power Unit","Central Program Utility"],a:0}
+];
+let current=0,answered=false;
+function updateStats(){
+document.getElementById("noteCount").textContent=notes.length;
+document.getElementById("taskCount").textContent=tasks.length;
+document.getElementById("quizCount").textContent=attempts;
+}
+function renderNotes(){
+let box=document.getElementById("notesList");
+box.innerHTML="";
 notes.forEach((n,i)=>{
-let p=document.createElement("p");
-p.textContent=n.subject+": "+n.note+" ";
-let b=document.createElement("button");
-b.textContent="Delete";
-b.onclick=()=>{notes.splice(i,1);localStorage.setItem("notes",JSON.stringify(notes));render()};
-p.appendChild(b);
-document.getElementById("notesList").appendChild(p);
+let div=document.createElement("div");
+div.className="item";
+let title=document.createElement("strong");
+title.textContent=n.subject;
+let body=document.createElement("p");
+body.textContent=n.text;
+let btn=document.createElement("button");
+btn.textContent="Delete";
+btn.onclick=()=>{notes.splice(i,1);localStorage.setItem("ss_notes",JSON.stringify(notes));renderNotes();updateStats()};
+div.append(title,body,btn);
+box.appendChild(div);
 });
+updateStats();
 }
 function saveNote(){
 let subject=document.getElementById("subject").value.trim();
-let note=document.getElementById("note").value.trim();
-if(!subject||!note)return alert("Enter subject and notes");
-notes.push({subject,note});
-localStorage.setItem("notes",JSON.stringify(notes));
+let text=document.getElementById("note").value.trim();
+if(!subject||!text){alert("Please enter subject and notes.");return}
+notes.push({subject,text});
+localStorage.setItem("ss_notes",JSON.stringify(notes));
 document.getElementById("subject").value="";
 document.getElementById("note").value="";
-render();
+renderNotes();
 }
-function check(correct){
-document.getElementById("answer").textContent=correct?"Correct Answer! 🎉":"Wrong Answer. Try again!";
+function renderTasks(){
+let box=document.getElementById("taskList");
+box.innerHTML="";
+tasks.forEach((task,i)=>{
+let div=document.createElement("div");
+div.className="item";
+let label=document.createElement("span");
+label.textContent=task;
+let btn=document.createElement("button");
+btn.textContent="Done ✓";
+btn.onclick=()=>{tasks.splice(i,1);localStorage.setItem("ss_tasks",JSON.stringify(tasks));renderTasks()};
+div.append(label,btn);
+box.appendChild(div);
+});
+updateStats();
 }
 function addTask(){
-let t=document.getElementById("task").value.trim();
-if(!t)return alert("Enter a task");
-let li=document.createElement("li");
-li.textContent=t;
-document.getElementById("taskList").appendChild(li);
+let task=document.getElementById("task").value.trim();
+if(!task){alert("Enter a study task.");return}
+tasks.push(task);
+localStorage.setItem("ss_tasks",JSON.stringify(tasks));
 document.getElementById("task").value="";
+renderTasks();
 }
-render();
+function showQuestion(){
+answered=false;
+let q=questions[current];
+document.getElementById("question").textContent=q.q;
+document.getElementById("result").textContent="";
+let box=document.getElementById("options");
+box.innerHTML="";
+q.o.forEach((option,i)=>{
+let btn=document.createElement("button");
+btn.className="option";
+btn.textContent=option;
+btn.onclick=()=>checkAnswer(i);
+box.appendChild(btn);
+});
+}
+function checkAnswer(i){
+if(answered)return;
+answered=true;
+attempts++;
+localStorage.setItem("ss_attempts",attempts);
+document.getElementById("result").textContent=i===questions[current].a?"🎉 Correct answer!":"❌ Incorrect. Correct answer: "+questions[current].o[questions[current].a];
+updateStats();
+}
+function nextQuestion(){
+current=(current+1)%questions.length;
+showQuestion();
+}
+renderNotes();
+renderTasks();
+showQuestion();
+updateStats();
 </script>
 </body>
 </html>
